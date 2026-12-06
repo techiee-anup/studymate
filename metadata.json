@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate – Student Study & Assignment Management System",
+  "description": "A modern academic productivity dashboard helping college students organize subjects, assignments, daily study tasks, and progress analytics with Local Storage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

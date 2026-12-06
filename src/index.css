@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --sm-primary: #38bdf8;
+    --sm-secondary: #bae6fd;
+    --sm-bg: #f0f9ff;
+    --sm-card: #ffffff;
+    --sm-accent: #0284c7;
+    --sm-text: #0f172a;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .sm-glass-card {
+    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-sky-200/80 dark:border-slate-800 rounded-2xl transition-all duration-200;
+  }
+
+  .sm-glass-interactive {
+    @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-sky-200/80 dark:border-slate-800 rounded-2xl transition-all duration-200 hover:border-sky-400/80 dark:hover:border-sky-600/70 hover:-translate-y-0.5;
+  }
+
+  .sm-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0284C7] hover:bg-sky-700 active:scale-[0.98] rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer;
+  }
+
+  .sm-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[#0F172A] dark:text-slate-200 bg-white/90 dark:bg-slate-900 border border-sky-200 dark:border-slate-700 hover:bg-sky-50 dark:hover:bg-slate-800 active:scale-[0.98] rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
